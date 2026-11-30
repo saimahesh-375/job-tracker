@@ -1,0 +1,612 @@
+/* ==========================================================================
+   JobTracker - Core Stylesheet
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme Variables & Reset
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --primary: #5b50e8;
+  --primary-dark: #4639cb;
+  --navy: #151c34;
+  --text: #172033;
+  --muted: #788198;
+  --border: #e4e8f1;
+  --white: #ffffff;
+  --bg-page: #f8f9ff;
+  --danger: #d94352;
+  --danger-bg: #fff0f1;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+  --info: #2563eb;
+  --info-bg: #eff6ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 85% 15%, #e7e5ff 0%, transparent 36%),
+    linear-gradient(135deg, #f8f9ff, #eef1fa);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   2. Typography & Form Basics
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4 {
+  color: var(--navy);
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+}
+
+p {
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+input, select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce1ec;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(91, 80, 232, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   3. Shared Reusable Buttons & Badges
+   -------------------------------------------------------------------------- */
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(91, 80, 232, 0.25);
+}
+
+.primary-btn:hover {
+  background: var(--primary-dark);
+  color: var(--white);
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: #eeedff;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.secondary-btn:hover {
+  background: #dedaff;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.status-badge--applied {
+  background: var(--info-bg);
+  color: var(--info);
+  border: 1px solid #bfdbfe;
+}
+
+.status-badge--interview {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #fde68a;
+}
+
+.status-badge--selected {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid #a7f3d0;
+}
+
+.status-badge--rejected {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+}
+
+/* --------------------------------------------------------------------------
+   4. Navigation Bar
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 5%;
+  background: linear-gradient(110deg, #151c34, #292b57);
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(21, 28, 52, 0.15);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8b80ff, #5145e5);
+  font-size: 1.1rem;
+}
+
+.brand-highlight {
+  color: #aaa4ff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links a {
+  padding: 9px 14px;
+  border-radius: 8px;
+  color: #d0d5e8;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-auth .login-btn {
+  padding: 9px 18px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.nav-auth .login-btn:hover {
+  background: #766cf4;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+}
+
+.user-card img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #aaa4ff;
+  object-fit: cover;
+}
+
+.user-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.logout-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   5. Home Page
+   -------------------------------------------------------------------------- */
+.home-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.home-label {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #eeedff;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.home-page h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 18px;
+  line-height: 1.15;
+}
+
+.home-page p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-bottom: 28px;
+  line-height: 1.8;
+}
+
+.home-cta-group {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   6. Applications Page & Job Card
+   -------------------------------------------------------------------------- */
+.applications-page,
+.dashboard {
+  width: min(1140px, 92%);
+  margin: 36px auto 60px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.3rem);
+  font-weight: 800;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+/* Job Form */
+.job-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 22px;
+  margin-bottom: 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(31, 45, 80, 0.04);
+}
+
+.job-form input {
+  flex: 1 1 200px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Search & Filter Controls Bar */
+.applications-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.controls-search {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 4px;
+}
+
+.controls-filter {
+  flex: 0 0 170px;
+}
+
+.results-count {
+  margin-left: auto;
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Job Cards List */
+.applications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.job-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(31, 45, 80, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(31, 45, 80, 0.07);
+}
+
+.job-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.job-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.job-header-row h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.job-role {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.job-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.job-actions .status-select {
+  width: 140px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+}
+
+.edit-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #eeedff;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.edit-btn:hover {
+  background: #dedaff;
+}
+
+.delete-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+}
+
+.empty-results {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--white);
+  border: 1px dashed #d5dbe8;
+  border-radius: 14px;
+  color: var(--muted);
+}
+
+.empty-results p {
+  margin-bottom: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Protected Route & Auth Fallback
+   -------------------------------------------------------------------------- */
+.auth-fallback-page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  max-width: 440px;
+  width: 100%;
+  padding: 36px 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(31, 45, 80, 0.06);
+  text-align: center;
+}
+
+.auth-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.auth-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+}
+
+.auth-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #eeedff;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 12px 4%;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .applications-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controls-search {
+    max-width: 100%;
+  }
+
+  .results-count {
+    margin-left: 0;
+  }
+
+  .job-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .job-actions {
+    width: 100%;
+  }
+
+  .job-actions .status-select,
+  .job-actions .edit-btn,
+  .job-actions .delete-btn {
+    flex: 1;
+  }
+}
