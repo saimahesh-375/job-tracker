@@ -1,16 +1,107 @@
-# React + Vite
+# Job Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and clean web app to keep track of your job applications in one place. Add new applications, edit their details, delete the ones you no longer need, and update the status as you move through the hiring process.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Add jobs**: save the company, role, and other application details
+- **Edit jobs**: update any detail of an existing application
+- **Delete jobs**: remove applications you no longer want to track
+- **Update status**: move a job through stages like Applied, Interview, Offer, or Rejected
+- **Multiple pages**: smooth navigation with client-side routing
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [React](https://react.dev/)
+- [Vite](https://vitejs.dev/)
+- React Router
+- React Context API for state management
+- CSS for styling
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+job-tracker/
+├── public/
+├── src/
+│   ├── components/    # Reusable UI components (e.g. NavBar)
+│   ├── constants/     # Shared constant values
+│   ├── context/       # Global state (Context API)
+│   ├── pages/         # Application pages
+│   ├── Routing/       # App routes
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- npm
+
+### Installation
+
+1. Clone the repository
+
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/job-tracker.git
+   ```
+
+2. Go into the project folder
+
+   ```bash
+   cd job-tracker
+   ```
+
+3. Install dependencies
+
+   ```bash
+   npm install
+   ```
+
+4. Create a `.env` file in the root folder and add any required variables
+
+   ```env
+   VITE_API_URL=your_api_url_here
+   ```
+
+5. Start the development server
+
+   ```bash
+   npm run dev
+   ```
+
+6. Open the URL shown in your terminal (usually `http://localhost:5173`)
+
+## Available Scripts
+
+| Command           | Description                       |
+| ----------------- | --------------------------------- |
+| `npm run dev`     | Start the development server      |
+| `npm run build`   | Create a production build         |
+| `npm run preview` | Preview the production build      |
+| `npm run lint`    | Run ESLint to check code quality  |
+
+## How to Use
+
+1. **Add a job**: click the add button, fill in the details, and save.
+2. **Edit a job**: open an existing job, change the details, and save.
+3. **Update status**: change the status as your application progresses.
+4. **Delete a job**: remove an application you no longer need.
+
+## Future Improvements
+
+- Search and filter jobs by status
+- Sort by date applied
+- Dark mode
+- Dashboard with application statistics
+
+## Author
+
+Made by **YOUR NAME**
+GitHub: [@saimahesh-375](https://github.com/saimahesh-375)
